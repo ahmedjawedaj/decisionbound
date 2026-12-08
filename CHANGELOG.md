@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Correct stale public text after the 0.13.0a2 release. The quickstart and README no longer say there is no PyPI package, the roadmap files no longer list the closed issues 19, 21 and 33, and the 0.13.0a2 not-verified list no longer calls issue 19 open. It was closed on 2026-11-17.
+- Correct stale public text after the 0.13.0a2 release. The quickstart and README no longer say there is no PyPI package, the roadmap files no longer list the closed issues 19, 21 and 33, the research page says issues 31 to 33 are closed, and the 0.13.0a2 not-verified list no longer calls issue 19 open. It was closed on 2026-11-17.
 
 ## 0.13.0a2 — experimental alpha
 

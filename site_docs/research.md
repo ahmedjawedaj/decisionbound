@@ -15,7 +15,7 @@ Findings that bear on this project:
 How DecisionBound relates, checked against this repository:
 
 - Already in place: completion is never claimed by a model, and `task_completed` stays false in every path we found. Review and export are bound to the patch hash and tampering tests exist. Skill and repository content is treated as untrusted data and skills load lazily. Context is selected under a token budget with no embedding retrieval.
-- Gaps we found, now on the tracker: no early stop for repeated identical calls and no deadline of its own in the read-only agent loop class (#31), no explicit markers or escaping around untrusted tool output (#32), and no single written list of fixed permission limits with the test behind each (#33).
+- Gaps we found, filed on the tracker and since closed: no early stop for repeated identical calls and no deadline of its own in the read-only agent loop class (#31), no explicit markers or escaping around untrusted tool output (#32), and no single written list of fixed permission limits with the test behind each (#33).
 - Out of scope for now: multi-agent orchestration beyond what exists, and an editor protocol server.
 
 We found no pattern in the parts of the catalogue we read for deciding whether a decision remembered from one project should be applied, translated, abstained from or escalated in another. CarryBench measures that question, with the limits stated above: the labels so far come from AI annotators of one model family and no human has labelled any case. This section is context and makes no performance claim.
