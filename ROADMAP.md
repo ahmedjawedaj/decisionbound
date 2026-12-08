@@ -17,9 +17,7 @@ These are the aims behind the list below. They are aims, not forecasts.
 
 Small items that are well understood.
 
-- [#19](https://github.com/ahmedjawedaj/decisionbound/issues/19) Decide whether DockerTestRunner should refuse a root caller. Needs a maintainer decision.
 - [#20](https://github.com/ahmedjawedaj/decisionbound/issues/20) Docker mount probe cannot detect a bind of a tmpfs-backed host directory.
-- [#21](https://github.com/ahmedjawedaj/decisionbound/issues/21) CarryBench config pointers can have no text hash, so a wrong line (cbh-006) passes verify.
 
 ## Next
 
@@ -29,7 +27,6 @@ Verification and design work that needs real effort.
 - [#23](https://github.com/ahmedjawedaj/decisionbound/issues/23) Run the model provider adapters against a real provider. Today the adapters are only tested with mocked HTTP.
 - [#24](https://github.com/ahmedjawedaj/decisionbound/issues/24) Test annotation guide v1.2 on a fresh unlabelled case set.
 - [#25](https://github.com/ahmedjawedaj/decisionbound/issues/25) Run and record a 24 to 72 hour soak of the durable service.
-- [#33](https://github.com/ahmedjawedaj/decisionbound/issues/33) Write down the fixed permission limits and the test behind each one.
 
 ## Needs outside help
 
@@ -45,4 +42,4 @@ These are not started and have no issue yet. Distributed coordination, multi-hos
 
 ## How to help
 
-Items labelled `help wanted` on the tracker are the best place to start. The one item labelled `good first issue` (#21) still needs the pinned clones and the verifier in `benchmarks/carrybench`. For anything that touches security, use the private route in `SECURITY.md`. See `CONTRIBUTING.md` for how to open a pull request.
+Items labelled `help wanted` on the tracker are the best place to start. No item is labelled `good first issue` right now. For anything that touches security, use the private route in `SECURITY.md`. See `CONTRIBUTING.md` for how to open a pull request.
