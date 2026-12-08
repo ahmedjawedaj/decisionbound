@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Nothing yet.
+- Correct stale public text after the 0.13.0a2 release. The quickstart and README no longer say there is no PyPI package, the roadmap files no longer list the closed issues 19, 21 and 33, the research page says issues 31 to 33 are closed, and the 0.13.0a2 not-verified list no longer calls issue 19 open. It was closed on 2026-11-17.
 
 ## 0.13.0a2 — experimental alpha
 
@@ -14,7 +14,7 @@ Not verified in this release, and not claimed:
 - No multi-day soak run was done. Only short and subprocess crash tests ran.
 - CarryBench labels come from AI annotators. No human has labelled any case, and the transfer policy has not been shown to beat simple baselines.
 - Nobody outside the project has reviewed the security. Entries that mention an independent review mean a review inside the project by a reviewer who did not write the change. Worker containment is a best-effort check and not a sandbox.
-- The Docker sandbox, the VS Code editor host and the Windows and macOS code ran in CI on the release commit, and that CI is the only evidence for them. Docker isolation is not certified (issues 19 and 20 are open). The author's local checks were on Linux only.
+- The Docker sandbox, the VS Code editor host and the Windows and macOS code ran in CI on the release commit, and that CI is the only evidence for them. Docker isolation is not certified (issue 20 is open). The author's local checks were on Linux only.
 - No stable release, production certification or Marketplace release exists.
 
 - Fence decision text where a model reads it. Before, a decision statement taken from an ADR reached the model planner (`context`), the patch proposer (`approved_context`) and the MCP tools `prepare_context` and `list_project_decisions` as plain text, and MCP `read_file` and `search_project` returned repository text unfenced, so text such as an end marker followed by an order sat outside any fence. All of them now use the existing markers with `<` and `>` runs broken up, through the new `render_untrusted_text` in `agent_loop.py`, and the two system prompts say what the markers mean. Stored records, capsule digests, the CLI and the web JSON are unchanged, and the MCP outputs keep their keys with the text values now fenced and the file names, paths, echoed query, item keys and sources broken up the same way. Covered by `tests/security/test_decision_text_fence.py`, with a mutation check of the escaping, of each path and of the cut at 3000 characters. Marking is not a defence and no real model was run.
