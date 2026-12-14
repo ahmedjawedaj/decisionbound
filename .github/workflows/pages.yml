@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Install documentation and runtime dependencies
         run: python -m pip install -e '.[docs,web]'
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Generate API documentation
         run: python scripts/generate_api_docs.py
       - name: Generate static documentation and concept demo
