@@ -52,7 +52,7 @@ def _show_version(value: bool) -> None:
 @app.callback()
 def _root(version: bool = typer.Option(False, "--version", callback=_show_version, is_eager=True,
                                        help="Show the installed version and exit.")) -> None:
-    """DecisionBound — evidence-grounded engineering decisions."""
+    """Root options of the dbound command."""
 
 
 def _print(value: object) -> None:

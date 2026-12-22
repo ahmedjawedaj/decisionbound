@@ -4,6 +4,7 @@ Commands target a local workspace and shared user registry. JSON output is stabl
 
 | Command | Purpose | Side effects |
 | --- | --- | --- |
+| `dbound --version` | Print the installed version and exit | None |
 | `dbound init` | Register project and create manifest | Local files and DB |
 | `dbound status` | Inspect project/profile | None |
 | `dbound profile list` | Discover selectable presets | None |
