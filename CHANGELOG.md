@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Make the real Docker mount probe see a bind of a tmpfs-backed host directory (issue 20). Before, `test_no_disk_backed_host_path_is_mounted_except_the_workspace` treated every `tmpfs` mount as the container's own, so `-v /dev/shm:/hostshm` passed it. A `tmpfs` is now accepted only at `/dev`, `/tmp`, the container's own `/dev/shm` (whose source is named `shm`) and under `/proc` and `/sys` where the daemon masks paths. Any other `tmpfs` is reported. A new control starts a container with `-v /dev/shm:/hostshm` as a non-root user and expects the probe to fail, one with `--tmpfs /extra` expects the same, and one with `--tmpfs /tmp` expects it to pass. The old probe was run against the same bind and exited 0. Limit: a tmpfs-backed bind placed under `/proc` or `/sys` cannot be told from a masked path from inside, and is not detected by the probe. The runner's argument list check in `tests/security/test_code_sandbox.py` still covers what the runner itself emits. Run with a real daemon on Linux (Docker 29.10.1, `vfs` storage, cgroup v1) and not yet on the CI runners' storage driver and cgroup version.
 - Correct stale public text after the 0.13.0a2 release. The quickstart and README no longer say there is no PyPI package, the roadmap files no longer list the closed issues 19, 21 and 33, the research page says issues 31 to 33 are closed, and the 0.13.0a2 not-verified list no longer calls issue 19 open. It was closed on 2026-11-17.
 
 ## 0.13.0a2 — experimental alpha

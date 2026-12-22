@@ -17,7 +17,7 @@ These are the aims behind the list below. They are aims, not forecasts.
 
 Small items that are well understood.
 
-- [#20](https://github.com/ahmedjawedaj/decisionbound/issues/20) Docker mount probe cannot detect a bind of a tmpfs-backed host directory.
+None at the moment.
 
 ## Next
 
