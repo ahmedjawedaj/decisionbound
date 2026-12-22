@@ -122,18 +122,29 @@ def test_control_an_explicit_env_value_or_socket_mount_is_seen_by_the_probe():
 
 
 # Mount points the daemon always adds from its own files, and file systems that are not disk backed.
-# A bind of a tmpfs-backed host directory (for example /dev/shm) looks like tmpfs here and is not detected.
-# The runner's argument list is checked separately in tests/security/test_code_sandbox.py (issue 20, still open).
+# A tmpfs is only expected where the daemon or the runner puts one: /dev, the container's own /dev/shm (its
+# source is named shm), /tmp (the runner's --tmpfs) and the paths the daemon masks under /proc and /sys.
+# A bind of a tmpfs-backed host directory such as /dev/shm reports the same file system type, so its mount
+# point is what gives it away. Not detected: such a bind placed over /tmp, which looks like the runner's own
+# /tmp, or under /proc or /sys, which cannot be told from a masked path from inside. The runner's argument
+# list is also checked in tests/security/test_code_sandbox.py.
 DAEMON_FILE_MOUNTS = ("/etc/hostname", "/etc/hosts", "/etc/resolv.conf")
 NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE = (
     "import sys\n"
     f"daemon = {DAEMON_FILE_MOUNTS!r}\n"
-    "pseudo = {'proc', 'sysfs', 'tmpfs', 'devpts', 'mqueue', 'cgroup', 'cgroup2', 'devtmpfs', 'overlay', 'shm'}\n"
+    "pseudo = {'proc', 'sysfs', 'devpts', 'mqueue', 'cgroup', 'cgroup2', 'devtmpfs', 'overlay', 'shm'}\n"
+    "tmpfs_points = ('/dev', '/tmp')\n"
     "extra = []\n"
     "for line in open('/proc/self/mountinfo'):\n"
     "    head, tail = line.split(' - ')\n"
-    "    point, fstype = head.split()[4], tail.split()[0]\n"
-    "    if fstype not in pseudo and point not in ('/', '/workspace') and point not in daemon:\n"
+    "    point, fstype, source = head.split()[4], tail.split()[0], tail.split()[1]\n"
+    "    if point in ('/', '/workspace') or point in daemon:\n"
+    "        continue\n"
+    "    if fstype == 'tmpfs':\n"
+    "        own_shm = point == '/dev/shm' and source == 'shm'\n"
+    "        if not own_shm and point not in tmpfs_points and not point.startswith(('/proc/', '/sys/')):\n"
+    "            extra.append(point)\n"
+    "    elif fstype not in pseudo:\n"
     "        extra.append(point)\n"
     "sys.exit(0 if not extra else 1)\n")
 
@@ -146,6 +157,24 @@ def test_no_disk_backed_host_path_is_mounted_except_the_workspace(tmp_path):
 
 def test_control_an_extra_bind_mount_is_seen_by_the_probe(tmp_path):
     assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "-v", f"{tmp_path}:/hostdir") == 1
+
+
+def test_control_a_bind_of_a_tmpfs_backed_host_directory_is_seen_by_the_probe():
+    """Issue 20. /dev/shm on the host is a tmpfs, so inside the container the bind reports tmpfs."""
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "-v", "/dev/shm:/hostshm") == 1
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "--tmpfs", "/extra") == 1
+
+
+def test_control_only_the_containers_own_dev_shm_is_accepted():
+    """The own /dev/shm is told apart by its source name, so a host bind over it is reported."""
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "-v", "/dev/shm:/dev/shm") == 1
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "--tmpfs", "/dev/shm") == 1
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE) == 0
+
+
+def test_control_the_runners_own_tmp_is_not_reported():
+    """A guard against a false failure. It also shows the limit: a bind over /tmp looks the same."""
+    assert _control(NO_HOST_PATH_IS_MOUNTED_EXCEPT_THE_WORKSPACE, "--tmpfs", "/tmp") == 0
 
 
 def test_the_pids_limit_stops_a_fork_bomb(tmp_path):

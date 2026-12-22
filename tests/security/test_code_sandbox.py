@@ -237,9 +237,9 @@ def test_scripted_runner_is_honestly_mock_labeled(tmp_path):
     assert result.kind == 'mock'
 
 
-# The real Docker probe in tests/integration/test_docker_isolation_real.py cannot see a bind of a
-# tmpfs-backed host directory such as /dev/shm, because it looks like tmpfs from inside the container
-# (issue 20). This check reads the argument list instead. It is an allowlist of exactly the options the
+# The real Docker probe in tests/integration/test_docker_isolation_real.py finds a bind of a
+# tmpfs-backed host directory such as /dev/shm by its mount point (issue 20). This check also reads the
+# argument list. It is an allowlist of exactly the options the
 # runner emits, so any other option before the image name is a violation, whatever it does. It cannot see
 # a mount that the daemon adds on its own, so it complements that probe and does not replace it.
 # option -> (takes a value, how many times it appears). '-e' appears once for each environment value.
