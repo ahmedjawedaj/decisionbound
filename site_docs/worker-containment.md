@@ -57,7 +57,7 @@ worker = contained_preparation_worker(ProcessRegistry(store), deadline_seconds=1
 
 The child is a separate process, so it is outside the host's in-process write queue and relies on SQLite's busy timeout (10 seconds) for the state file. A write lock held longer than that, for example by a long backup in another process, makes the preparation fail as a crash and uses up its attempt. The host also recomputes the capsule after the child returns, so a decision that changes in between blocks the stage. On a host without strong containment every task is refused and blocked.
 
-Coding repair is not moved into a child by this. A `code` task still needs an operator supplied argv, consented writes and an isolated runner.
+Coding repair is not moved into a child by this. A `code` task still needs an operator supplied argv, consented writes and an isolated runner. A design for making it killable is in [Repair worker design](repair-worker-design.md). It is not implemented.
 
 ## Worker protocol
 

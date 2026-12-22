@@ -199,6 +199,7 @@
     "site_docs/profiles.md",
     "site_docs/release-verification.md",
     "site_docs/repair-loops.md",
+    "site_docs/repair-worker-design.md",
     "site_docs/research.md",
     "site_docs/review-console.md",
     "site_docs/roadmap.md",
