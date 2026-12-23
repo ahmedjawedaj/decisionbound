@@ -21,7 +21,7 @@ It is for developers building or running coding agents who want decisions to car
 
 ## Install
 
-Needs Python 3.11 or newer and Git.
+Needs Python 3.11 or newer. Git is needed to clone the source and for the coding and review features (`dbound code`, `dbound review` and `dbound workflow supervised-code`). The quickstart below runs without Git on a `pip install --pre decisionbound` install.
 
 ```bash
 git clone https://github.com/ahmedjawedaj/decisionbound.git

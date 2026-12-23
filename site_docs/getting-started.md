@@ -4,7 +4,7 @@ This page was run from a clean install. The demo below is executed by the test s
 
 ## Install
 
-Python 3.11 or newer and Git. The default mode needs no cloud account, API key or network access. The alpha is on PyPI as a pre-release, so `pip install --pre decisionbound` also works. This page installs from source so that it matches the code the tests run.
+Python 3.11 or newer. Git is needed to clone the source and for the coding and review features (`dbound code`, `dbound review` and `dbound workflow supervised-code`), and the quickstart on this page runs without it on a PyPI install. The default mode needs no cloud account, API key or network access. The alpha is on PyPI as a pre-release, so `pip install --pre decisionbound` also works. This page installs from source so that it matches the code the tests run.
 
 ```bash
 git clone https://github.com/ahmedjawedaj/decisionbound.git
