@@ -34,6 +34,7 @@ PAGES = [
     ("Multi-agent orchestration", "orchestration.md"),
     ("Durable background service", "durable-service.md"),
     ("Worker containment", "worker-containment.md"),
+    ("Repair worker design", "repair-worker-design.md"),
     ("Native adapters", "native-adapters.md"),
     ("Sandboxing", "sandboxing.md"),
     ("MCP integration", "mcp-integration.md"),
