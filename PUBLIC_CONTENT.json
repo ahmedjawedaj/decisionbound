@@ -344,6 +344,7 @@
     "tests/unit/test_carrybench_pool_audit.py",
     "tests/unit/test_carrybench_real_v1.py",
     "tests/unit/test_carrybench_verifiers.py",
+    "tests/unit/test_cli_version.py",
     "tests/unit/test_code_provider.py",
     "tests/unit/test_core.py",
     "tests/unit/test_model_planner.py",

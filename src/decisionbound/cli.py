@@ -17,6 +17,7 @@ from .services import DecisionService
 from .settings import repository
 from .runtime import Supervisor
 from .skills import SkillRegistry
+from . import __version__
 
 app = typer.Typer(help="DecisionBound — evidence-grounded engineering decisions", no_args_is_help=True)
 profiles_cli = typer.Typer(help="Manage end-user profiles", no_args_is_help=True)
@@ -39,6 +40,19 @@ state_cli = typer.Typer(help="Offline SQLite integrity checks and non-overwritin
 app.add_typer(state_cli, name="state")
 release_cli = typer.Typer(help="Verify signed, already-downloaded software releases", no_args_is_help=True)
 app.add_typer(release_cli, name="release")
+
+
+def _show_version(value: bool) -> None:
+    """Print the installed package version and exit when --version is given."""
+    if value:
+        typer.echo(f"dbound {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def _root(version: bool = typer.Option(False, "--version", callback=_show_version, is_eager=True,
+                                       help="Show the installed version and exit.")) -> None:
+    """Root options of the dbound command."""
 
 
 def _print(value: object) -> None:
